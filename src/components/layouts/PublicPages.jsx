@@ -12,8 +12,6 @@ const PublicPages = () => {
         <Navbar />
         <Routes>
             <Route path='/' element={<LandingPage />} />
-            <Route path='/hotels/:id' element={<SingleHotelPage />} />
-            <Route path='/hotels/:id/book' element={<BookingPage />} />
         </Routes>
         <Footer />
     </div>

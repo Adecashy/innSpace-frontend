@@ -28,7 +28,6 @@ const LandingPage = () => {
                             <option value="">Guests</option>
                             <option value="adults">Adults</option>
                             <option value="children">Children</option>
-                            <button>Done</button>
                         </select>
                     </div>
                     <div className='bg-[#f6be3a] px-68 py-3 text-center rounded-xl'>
@@ -85,14 +84,14 @@ const LandingPage = () => {
                                             {ele.location.city}, {ele.location.country}</p>
                                         <span className='flex gap-1 px-5 py-1 rounded-2xl items-center'><FontAwesomeIcon className='text-[#f6be3a]' icon={faStar} />
                                             {ele.rating}</span>
-                                        <p className='flex flex-row gap-1 mt-2'> {
+                                        <div className='flex flex-row gap-1 mt-2'> {
                                             ele.amenities.map((arr, i) => (
-                                                <div>
+                                                <div key={i}>
                                                     <span className='bg-[#62b6cb] px-3 py-1 rounded-3xl text-sm text-[#ffffff]'>{arr}</span>
                                                 </div>
                                             ))
                                             }
-                                        </p>
+                                        </div>
                                     </div>
                                 </a>
                             ))
