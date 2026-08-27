@@ -10,6 +10,7 @@ import GuestDetails from './Components/GuestDetails'
 import { bookingContext } from '../contexts/BookingContext'
 import { toast } from 'sonner'
 import Footer from '../components/layouts/Footer'
+import PaymentStep from './Components/Payment'
 
 const BookingPage = () => {
     const { hotel, fetchSingleHotel } = useContext(hotelContext)
@@ -94,6 +95,10 @@ const BookingPage = () => {
 
                     {currentStep === 2 && (
                         <GuestDetails onSubmit={handleGuestSubmit} />
+                    )}
+
+                    {currentStep === 3 && (
+                        <PaymentStep hotelId={hotel._id} roomIds={selectedRooms} checkInDate={checkInDate} checkOutDate={checkOutDate} guests={guest} />
                     )}
                 </div>
                 <div className='bg-white w-120 h-fit sticky top-6 self-start p-6 shadow-md rounded-2xl'>
