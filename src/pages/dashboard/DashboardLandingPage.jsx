@@ -61,10 +61,10 @@ const DashboardLandingPage = () => {
   const cities = [...new Set(hotels.map(h => h.location.city))];
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] p-6">
+    <div className="min-h-screen bg-[#f8f9fa] px-4 py-6 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#1b4965]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1b4965]">
           Hotel Dashboard
         </h1>
         <p className="text-gray-500">Discover and book luxury hotels</p>
@@ -81,7 +81,7 @@ const DashboardLandingPage = () => {
         />
 
         <select
-          className="border rounded-xl px-4 py-2"
+          className="border rounded-xl px-4 py-2 w-full md:w-auto"
           value={city}
           onChange={(e) => setCity(e.target.value)}
         >

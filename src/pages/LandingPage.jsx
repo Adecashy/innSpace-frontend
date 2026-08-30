@@ -43,7 +43,7 @@ const LandingPage = () => {
                     <p className='text-[#4f4f4f] text-lg mb-6'>Popular locations for your next adventure</p>
                 </div>
                 <div>
-                    <button className='hover:bg-[#f6be3a] px-4 py-2 rounded-4xl border border-[#b8c8d1]'>View All</button>
+                    <button className='hover:bg-[#f6be3a] px-4 py-2 mb-3 rounded-4xl border border-[#b8c8d1]'>View All</button>
                 </div>
             </div>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8'>

@@ -20,61 +20,58 @@ const SelectRoom = ({ bookingData, setBookingData }) => {
     
     
   return (
-    <div>
-        <div className='bg-[#ffffff] relative flex max-w-200 shadow-md flex-col p-8 pb-10 rounded-2xl gap-4'>
-            <h1 className='text-xl'>Select Dates</h1>
-            <div className='flex items-center justify-between w-full'>
-                <div className='flex flex-col gap-1'>
-                    <label htmlFor="">Check-in</label>
-                    <input className='border border-[#b8c8d1] p-2 rounded-xl' type="date" {...register("checkInDate")} />
+    <div className='w-full min-w-0'>
+        <div className='relative flex w-full min-w-0 flex-col gap-5 rounded-2xl bg-[#ffffff] p-4 shadow-md sm:p-6 max-w-[800px]'>
+            <h1 className='text-xl font-medium'>Select Dates</h1>
+            <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+                <div className='flex min-w-0 flex-col gap-1.5'>
+                    <label htmlFor="" className='text-sm font-medium text-[#2c2c2c]'>Check-in</label>
+                    <input className='h-11 w-full min-w-0 rounded-xl border border-[#b8c8d1] px-3 text-sm outline-none focus:border-[#1b4965]' type="date" {...register("checkInDate")} />
                 </div>
-                <div className='flex flex-col gap-1'>
-                    <label htmlFor="">Check-out</label>
-                    <input className='border border-[#b8c8d1] p-2 rounded-xl' type="date" {...register("checkOutDate")} />
+                <div className='flex min-w-0 flex-col gap-1.5'>
+                    <label htmlFor="" className='text-sm font-medium text-[#2c2c2c]'>Check-out</label>
+                    <input className='h-11 w-full min-w-0 rounded-xl border border-[#b8c8d1] px-3 text-sm outline-none focus:border-[#1b4965]' type="date" {...register("checkOutDate")} />
                 </div>
-                {/* <select className='border border-[#b8c8d1] py-3 mt-5 rounded-xl' name="" id="">
-                    <option value="">Guests</option>
-                    <option value="adults">Adults</option>
-                    <option value="children">Children</option>
-                    <button>Done</button>
-                </select> */}
-                <h1 className='absolute top-19 left-100'>Guests</h1>
-                <GuestSelector guests={guests} setGuests={setGuests} />
+                <div className='flex min-w-0 flex-col gap-1.5 sm:col-span-2 lg:col-span-1'>
+                    <label className='text-sm font-medium text-[#2c2c2c]'>Guests</label>
+                    <GuestSelector guests={guests} setGuests={setGuests} />
+                </div>
             </div>
-            <h2 className='text-[#767676] mt-2'>{nights} nights</h2>
+            <h2 className='text-sm text-[#767676]'>{nights} nights</h2>
         </div>
-        <div className='mt-6'>
-            <h2>Choose Your Rooms</h2>
-             <p className='mt-2'>{hotel?.rooms.map((r, i) => {
+        <div className='mt-6 w-full min-w-0'>
+            <h2 className='text-xl font-medium'>Choose Your Rooms</h2>
+             <div className='mt-4 flex w-full min-w-0 flex-col gap-4'>{hotel?.rooms.map((r, i) => {
                 const isSelected = selectedRooms.includes(r._id)
 
                 return (
-                  <div key={i} className='bg-[#ffffff] w-200 shadow-md mb-4 p-4 flex flex-col gap-8 rounded-2xl hover:border-[#1b4965] hover:cursor-pointer'>
-                      <div className='flex justify-between'>
-                          <div>
-                              <h2>{r.type}</h2>
-                              <p>• up to {r.maxGuests} guests</p>
-                              <img src={r.image} alt="" width="150px" className='mt-2' />
-                              <p className='flex flex-row gap-1 mt-4'> {r.amenities.map((arr, i) => (
-                                  <div>
-                                      <span className='bg-[#E9ECEF] px-3 py-2 rounded-3xl text-sm'>
+                  <div key={i} className='w-full min-w-0 rounded-2xl bg-[#ffffff] p-4 shadow-md transition hover:border-[#1b4965] hover:cursor-pointer sm:p-5'>
+                      <div className='flex min-w-0 flex-col gap-5 lg:flex-row lg:items-start'>
+                          <div className='min-w-0 flex-1'>
+                              <h2 className='text-lg font-medium text-[#2c2c2c]'>{r.type}</h2>
+                              <p className='mt-1 text-sm text-[#525252]'>• up to {r.maxGuests} guests</p>
+                              <img src={r.image} alt="" width="150px" className='h-40 w-full rounded-xl object-cover sm:h-32 sm:w-48 lg:h-28 lg:w-44' />
+                              <div className='mt-3 flex flex-wrap gap-2'> {r.amenities.map((arr, i) => (
+                                      <span className='h-fit rounded-3xl bg-[#E9ECEF] px-3 py-1.5 text-xs sm:text-sm'>
                                           {arr}
-                                      </span>
-                                  </div>))}
-                              </p>
+                                      </span>))}
+                              </div>
                           </div>
-                          <div>
-                              <p className='text-[#1b4965] font-bold text-3xl'>#{r.pricePerNight}</p>
-                              <span className='text-sm'>per night</span>
+                          <div className='flex flex-row items-center justify-between gap-28 border-t pt-4 lg:w-48 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0'>
+                            <div className='lg:text-right'>
+                              <p className='text-2xl font-bold text-[#1b4965]'>#{r.pricePerNight}</p>
+                              <span className='text-sm text-[#525252]'>per night</span>
+                            </div>
+                          <button className={`shrink-0 rounded-xl px-5 py-2 text-sm font-medium transition ${isSelected ? "bg-[#2C2C2C] hover:bg-red-500 text-white" : "bg-[#f6be3a] text-[#2c2c2c] hover:opacity-90"}`}
+                            onClick={() => isSelected ? removeRoom(r._id) : addRoom(r)}>
+                            {isSelected ? "Remove" : "Add Room"}
+                          </button>
                           </div>
                       </div>
-                      <button className={`px-3 text-sm text-center py-1.5 rounded-2xl ${isSelected ? "bg-[#2C2C2C] hover:bg-red-500 text-white" : "bg-[#f6be3a]"}`}
-                        onClick={() => isSelected ? removeRoom(r._id) : addRoom(r)}
-                      >{isSelected ? "Remove" : "Add Room"}</button>
                   </div>
               )
             }
-          )}</p>
+          )}</div>
         </div>
     </div>
   )

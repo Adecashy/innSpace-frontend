@@ -44,30 +44,30 @@ const GuestDetails = ({ onSubmit }) => {
     // }, [handleSubmit, onSubmit, setSubmitHandler])
 
   return (
-    <form id='guest-form' onSubmit={handleSubmit(onSubmit)}>
-        <div className='bg-[#ffffff] flex shadow-md w-200 flex-col p-8 pb-10 rounded-2xl gap-4'>
-            <h1 className='text-xl'>Guest Information</h1>
-            <div className='flex flex-col w-full'>
-                <div className='flex flex-col mb-4 gap-1'>
-                    <label htmlFor="">Full Name</label>
-                    <input className='border border-[#b8c8d1] p-2 rounded-xl' id="name" {...register("name")} type="text" placeholder='John Doe' />
+    <form id='guest-form' onSubmit={handleSubmit(onSubmit)} className='w-full min-w-0'>
+        <div className='bg-[#ffffff] flex w-full shadow-md min-w-0 flex-col p-4 sm:p-6 lg:p-8 rounded-2xl gap-5'>
+            <h1 className='text-xl font-medium text-[#2c2c2c]'>Guest Information</h1>
+            <div className='flex flex-col w-full min-w-0'>
+                <div className='mb-5 flex flex-col w-full min-w-0 gap-1.5'>
+                    <label htmlFor="" className='text-sm font-medium text-[#2c2c2c]'>Full Name</label>
+                    <input className='h-11 w-full min-w-0 border border-[#b8c8d1] px-3 outline-none transition focus:border-[#1b4965] focus:ring-1 focus:ring-[#1b4965] rounded-xl' id="name" {...register("name")} type="text" placeholder='John Doe' />
                     {errors.name && <h5 className="text-sm text-red-500">{errors.name.message}</h5>}
                 </div>
                 <div className='flex flex-col mb-4 gap-1'>
                     <label htmlFor="">Email Address</label>
-                    <input className='border border-[#b8c8d1] p-2 rounded-xl' id='email' {...register("email")} type="text" placeholder='johndoe@dev.com' />
+                    <input className='h-11 w-full min-w-0 border border-[#b8c8d1] px-3 outline-none transition focus:border-[#1b4965] focus:ring-1 focus:ring-[#1b4965] rounded-xl' id='email' {...register("email")} type="text" placeholder='johndoe@dev.com' />
                     {errors.email && <h5 className="text-sm text-red-500">{errors.email.message}</h5>}
                 </div>
                 <div className='flex flex-col mb-4 gap-1'>
                     <label htmlFor="">Phone Number</label>
-                    <input className='border border-[#b8c8d1] p-2 rounded-xl' id='phone' {...register("phone")} type="text" placeholder='+234 8012301221' />
+                    <input className='h-11 w-full min-w-0 border border-[#b8c8d1] px-3 outline-none transition focus:border-[#1b4965] focus:ring-1 focus:ring-[#1b4965] rounded-xl' id='phone' {...register("phone")} type="text" placeholder='+234 8012301221' />
                     {errors.phone && <h5 className="text-sm text-red-500">{errors.phone.message}</h5>}
                 </div>
                 <div className='flex flex-col mb-4 gap-1'>
                     <label htmlFor="">Special Requests (Optional)</label>
                     <textarea rows={5}
                      placeholder='Any Special requirements or accessibility needs?'
-                     className='border border-[#b8c8d1] p-2 rounded-xl'
+                     className='h-33 w-full min-w-0 resize-y border border-[#b8c8d1] px-3 py-2 outline-none transition focus:border-[#1b4965] focus:ring-1 focus:ring-[#1b4965] rounded-xl'
                      type="text" id='requests' {...register("requests")} />
                 </div>
             </div>

@@ -8,7 +8,7 @@ const DashboardNav = () => {
         <Link to="/" >InnSpace</Link>
         <div className='flex gap-16 items-center '>
             <Link className='bg-[#1b4965] text-[#ffffff] px-5 py-2 rounded-3xl' to="/">Home</Link>
-            <Link className='hover:bg-[#f6be3a] px-5 py-2 rounded-3xl' to="/explore">Hotels</Link>
+            <Link className='hover:bg-[#f6be3a] px-5 py-2 rounded-3xl' to="/">Hotels</Link>
             <Link className='hover:bg-[#f6be3a] px-5 py-2 rounded-3xl' to="/bookings">Bookings</Link>
             <Link className='hover:bg-[#f6be3a] px-5 py-2 rounded-3xl' to="/support">Support</Link>
         </div>

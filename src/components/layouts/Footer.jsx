@@ -42,13 +42,13 @@ const Footer = () => {
                     <div className='flex flex-col gap-2 text-[#4f4f4f]'>
                         <p className='flex items-center gap-3'><FontAwesomeIcon icon={faPhone} />+234 801 123 2462</p>
                         <p className='flex items-center gap-3 break-all'><FontAwesomeIcon icon={faEnvelope} />support@innspace.com</p>
-                        <p className='flex items-center gap-3'><FontAwesomeIcon icon={faLocationDot} />Ibadan, Nigeria</p>
+                        <p className='flex items-center gap-3'><FontAwesomeIcon icon={faLocationDot} />Abuja, Nigeria</p>
                     </div>
                 </div>
             </div>
         </div>
         <div className='border-t border-[#e0e4e8] px-4 sm:px-6 lg:px-8 py-6 text-center'>
-            <p className='text-sm sm:text-base text-[#4f4f4f]'>© 2025 InnSpace. All rights reserved. | Built with accessibility in mind.</p>
+            <p className='text-sm sm:text-base text-[#4f4f4f]'>© {new Date().getFullYear()} InnSpace. All rights reserved. | Built with accessibility in mind.</p>
         </div>
     </footer>
   )
