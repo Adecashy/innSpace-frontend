@@ -9,11 +9,13 @@ const DashboardLandingPage = () => {
   const [city, setCity] = useState("all");
   const [rating, setRating] = useState("all");
 
+  const API_URL = `https://innspace-backend.onrender.com/api`
+
   // Fetch hotels
   useEffect(() => {
     const fetchHotels = async () => {
       try {
-        const res = await fetch("http://localhost:6006/api/hotels");
+        const res = await fetch(`${API_URL}/hotels`);
         const data = await res.json();
         setHotels(data.hotels);
         setFilteredHotels(data.hotels);
