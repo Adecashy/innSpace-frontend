@@ -39,7 +39,7 @@ const SingleHotelPage = () => {
   return (
     <div>
         <div className='bg-[#F8F9FA] px-4 py-6 sm:px-6 lg:px-8'>
-            <button onClick={backToHome} className='mb-6 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm transition hover:bg-[#f6be3a]'><FontAwesomeIcon className='text-sm' icon={faArrowLeft} />  {profile?._id ? "Back To Dash" : "Back To Home"}</button>
+            <button onClick={backToHome} className='mb-6 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm transition hover:bg-[#f6be3a]'><FontAwesomeIcon className='text-sm' icon={faArrowLeft} />  {profile?._id ? "Back To Dashboard" : "Back To Home"}</button>
             <div className='mx-auto w-full max-w-7xl'>
                 <HotelImageSlider images={hotel?.images} />
                 <section className='mt-6 sm:mt-8'>

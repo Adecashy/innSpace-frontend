@@ -12,6 +12,9 @@ const PaymentStep = ({
   const [email, setEmail] = useState(guests?.email || "");
   const [loading, setLoading] = useState(false);
   const token = JSON.parse(localStorage.getItem("token"))
+
+  const API_URL = `https://innspace-backend.onrender.com/api`
+
   
   
   // 🔥 Load secure summary from backend
@@ -28,7 +31,7 @@ const PaymentStep = ({
       guests: guests || saved?.guests
     };
     try {
-      const res = await fetch("http://localhost:6006/api/hotel/bookings/preview", {
+      const res = await fetch(`${API_URL}/hotel/bookings/preview`, {
         method: "POST",
         headers: { 
             "Content-Type": "application/json",
@@ -63,7 +66,7 @@ const PaymentStep = ({
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:6006/api/hotel/bookings/initialize", {
+      const res = await fetch(`${API_URL}/hotel/bookings/initialize`, {
         method: "POST",
         headers: { 
             "Content-Type": "application/json",
