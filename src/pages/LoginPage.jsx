@@ -22,10 +22,12 @@ const LoginPage = () => {
         }
     })
 
+    const API_URL = `https://innspace-backend.onrender.com/api`
+
     const onSubmit = async (inputValue) => {
         setSubmitting(true)
         try {
-            const res = await fetch("http://localhost:6006/api/auth/login", {
+            const res = await fetch(`${API_URL}/auth/login`, {
                 method: "POST",
                 body: JSON.stringify(inputValue),
                 headers: {

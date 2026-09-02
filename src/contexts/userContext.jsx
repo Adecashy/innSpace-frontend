@@ -6,9 +6,11 @@ const UserProvider = ({ children }) => {
     const token = JSON.parse(localStorage.getItem("token"))
     const [profile, setProfile] = useState()
 
+    const API_URL = `https://innspace-backend.onrender.com/api`
+
     const getUserProfile = async () => {
         try {
-            const res = await fetch(`http://localhost:6006/api/users/my-profile`, {
+            const res = await fetch(`${API_URL}/users/my-profile`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",

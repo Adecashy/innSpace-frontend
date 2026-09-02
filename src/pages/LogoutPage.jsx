@@ -4,13 +4,14 @@ import { toast } from 'sonner'
 
 const LogoutPage = () => {
     const navigate = useNavigate()
+    const API_URL = `https://innspace-backend.onrender.com/api`
     
     const handleButton = async () => {
         const token = JSON.parse(localStorage.getItem("token"))
         // console.log(token);
         
         try {
-            const res = await fetch("http://localhost:6006/api/auth/logout", {
+            const res = await fetch(`${API_URL}/auth/logout`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

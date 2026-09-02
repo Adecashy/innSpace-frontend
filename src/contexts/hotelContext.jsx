@@ -22,7 +22,7 @@ const HotelProvider = ({ children }) => {
 
     const fetchSingleHotel = async (id) => {
         try {
-            const res = await fetch(`http://localhost:6006/api/hotels/${id}`)
+            const res = await fetch(`${API_URL}/hotels/${id}`)
             const result = await res.json()
 
             setHotel(result.data)
