@@ -38,57 +38,62 @@ const SingleHotelPage = () => {
 
   return (
     <div>
-        <div className='p-8 bg-[#F8F9FA]'>
-            <button onClick={backToHome} className='mt-4 mb-8 w-40 px-3 flex justify-between items-center py-1.5 rounded-2xl hover:bg-[#f6be3a]'><FontAwesomeIcon className='text-sm' icon={faArrowLeft} />  {profile?._id ? "Back To Dash" : "Back To Home"}</button>
-            <HotelImageSlider images={hotel?.images} />
-            <div className='mt-8'>
-                <h1>{hotel?.name}</h1>
-                <span className='flex gap-1 mt-2 px-5 py-1 w-[80px] rounded-2xl bg-[#F8F2E2] items-center'><FontAwesomeIcon className='text-[#f6be3a]' icon={faStar} />{hotel?.rating}</span>
-                <p className='text-[#4F4F4F] mb-2 items-center mt-2'><FontAwesomeIcon icon={faLocationDot} />{hotel?.location.city}, {hotel?.location.country}</p>
-                <div className='mt-8'>
-                    <h1>About This Hotel</h1>
-                    <p>{hotel?.description}</p>
-                </div>
-                <div className='mt-8'>
-                    <h1>Amenities</h1>
-                    <div className='flex flex-row gap-1 mt-2'> {hotel?.amenities.map((arr, i) => (
-                        <div key={i}>
-                            <span className='bg-[#62b6cb] px-3 py-2 rounded-3xl text-sm text-[#ffffff]'>{arr}</span>
-                        </div>))}
+        <div className='bg-[#F8F9FA] px-4 py-6 sm:px-6 lg:px-8'>
+            <button onClick={backToHome} className='mb-6 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm transition hover:bg-[#f6be3a]'><FontAwesomeIcon className='text-sm' icon={faArrowLeft} />  {profile?._id ? "Back To Dash" : "Back To Home"}</button>
+            <div className='mx-auto w-full max-w-7xl'>
+                <HotelImageSlider images={hotel?.images} />
+                <section className='mt-6 sm:mt-8'>
+                    <h1 className='text-2xl font-semibold text-[#2c2c2c] sm:text-3xl'>{hotel?.name}</h1>
+                    <div className='mt-3 flex flex-wrap items-center gap-2'>
+                        <span className='flex items-center gap-1 px-4 py-1.5 rounded-2xl bg-[#F8F2E2]'><FontAwesomeIcon className='text-[#f6be3a]' icon={faStar} />{hotel?.rating}</span>
+                        <p className='flex text-[#4F4F4F] items-center gap-1 text-sm sm:text-base'><FontAwesomeIcon icon={faLocationDot} /><span>{hotel?.location.city},{" "} {hotel?.location.country}</span></p>
                     </div>
-                </div>
-                <div className='mt-8 flex justify-between'>
-                    <div>
-                        <h1>Rooms</h1>
-                        <p className='mt-2'>{hotel?.rooms.map((r, i) => (
-                            <div className='bg-[#ffffff] mb-4 p-4 flex flex-col gap-8 rounded-2xl shadow-sm'>
-                                <div className='flex justify-between'>
-                                    <div>
-                                        <h2>{r.type}</h2>
-                                        <p>• up to {r.maxGuests} guests</p>
-                                        <img src={r.image} alt="" width="150px" className='mt-2' />
-                                        <p className='flex flex-row gap-1 mt-4'> {r.amenities.map((arr, i) => (
-                                            <div>
-                                                <span className='bg-[#62b6cb] px-3 py-2 rounded-3xl text-sm text-[#ffffff]'>
-                                                    {arr}
-                                                </span>
-                                            </div>))}
-                                        </p>
+                    <div className='mt-8'>
+                        <h2 className='text-xl font-semibold text-[#2c2c2c]'>About This Hotel</h2>
+                        <p className='mt-3 max-w-4xl leading-7 text-[#525252]'>{hotel?.description}</p>
+                    </div>
+                    <div className='mt-8'>
+                        <h2 className='text-xl font-semibold text-[#2c2c2c]'>Amenities</h2>
+                        <div className='mt-3 flex flex-wrap gap-2'> {hotel?.amenities.map((amenity, i) => (
+                            <span key={i} className='bg-[#62b6cb] px-3 py-1.5 rounded-3xl text-xs text-[#ffffff] sm:text-sm'>
+                                {amenity}
+                            </span>
+                            ))}
+                        </div>
+                    </div>
+                    <div className='mt-10 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]'>
+                        <div className='min-w-0'>
+                            <h2 className='mb-4 text-2xl font-semibold text-[#2c2c2c]'>Rooms</h2>
+                            <div className='flex flex-col gap-5'>{hotel?.rooms.map((r, i) => (
+                                <div className='w-full min-w-0 bg-[#ffffff] rounded-2xl p-4 shadow-sm sm:p-5'>
+                                    <div className='flex min-w-0 flex-col gap-5 md:flex-row md:justify-between'>
+                                        <div className='min-w-0 flex-1'>
+                                            <h3 className='text-lg font-semibold text-[#2c2c2c]'>{r.type}</h3>
+                                            <p className='mt-1 text-sm text-[#525252]'>• up to {r.maxGuests} guests</p>
+                                            <img src={r.image} alt={r.type} width="150px" className='mt-4 h-48 w-full rounded-xl object-cover sm:h-56 md:h-40 md:w-60' />
+                                            <div className='flex flex-wrap gap-2 mt-4'> {r.amenities.map((amenity, i) => (
+                                                <span key={i} className='bg-[#62b6cb] px-3 py-1.5 rounded-3xl text-xs text-[#2c2c2c] sm:text-sm'>
+                                                    {amenity}
+                                                </span>))}
+                                            </div>
+                                        </div>
+                                        <div className='flex shrink-0 flex-row items-end justify-between gap-2 md:w-44 md:flex-col md:items-end md:justify-start'>
+                                            <p className='text-2xl text-[#1b4965] font-bold sm:text-3xl'>#{r.pricePerNight}</p>
+                                            <span className='text-sm text-[#525252]'>per night</span>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p className='text-[#1b4965] font-bold text-3xl'>#{r.pricePerNight}</p>
-                                        <span className='text-sm'>per night</span>
+                                    <div className='mt-6 flex justify-end'>
+                                        <button onClick={goToBook} className='w-full rounded-2xl bg-[#f6be3a] px-5 py-2.5 text-sm font-medium text-[#2c2c2c] transition hover:opacity-90 sm:w-auto'>Book This Room</button>
                                     </div>
-                                </div>
-                                <button onClick={goToBook} className='px-3 text-sm text-center py-1.5 rounded-2xl bg-[#f6be3a]'>Book This Room</button>
+                                </div>))}
                             </div>
-                        ))}</p>
+                        </div>
+                        <aside className='h-fit rounded-2xl border border-[#c3e7d3] bg-[#e9f6ef] p-5 xl:sticky xl:top-6'>
+                        <p className='text-sm text-[#5DB56D] sm:text-base'>✓ No hidden fees</p>
+                        <p className='mt-2 text-sm text-[#5DB56D] sm:text-base'>✓ Free cancellation within 24 hours</p>
+                        </aside>
                     </div>
-                    <div className='bg-[#E9F6EF] border border-[#C3E7D3] max-h-20 px-6 py-4 items-center rounded-2xl'>
-                        <p className='text-[#5DB56D]'>✓ No hidden fees</p>
-                        <p className='text-[#5DB56D]'>✓ Free cancellation within 24 hours</p>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
         <Footer />            
